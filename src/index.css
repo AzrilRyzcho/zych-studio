@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* ========================================
+   DESIGN TOKENS — ZychStudio Theme
+   ======================================== */
+@theme {
+  /* Colors — Material Design 3 inspired */
+  --color-on-secondary-container: #ff9e97;
+  --color-on-secondary: #5a1a19;
+  --color-on-primary-fixed: #1a1c1c;
+  --color-error-container: #93000a;
+  --color-primary-container: #e2e2e2;
+  --color-on-primary-container: #636565;
+  --color-on-tertiary-fixed: #1c1b1b;
+  --color-tertiary-container: #e5e2e1;
+  --color-on-surface-variant: #c4c7c8;
+  --color-secondary: #ffb3ad;
+  --color-on-error-container: #ffdad6;
+  --color-surface-container-low: #1a1b1f;
+  --color-surface: #121317;
+  --color-on-primary: #2f3131;
+  --color-inverse-on-surface: #2f3034;
+  --color-surface-container: #1e1f23;
+  --color-inverse-primary: #5d5f5f;
+  --color-on-surface: #e3e2e7;
+  --color-on-tertiary-fixed-variant: #474646;
+  --color-surface-container-highest: #343539;
+  --color-background: #121317;
+  --color-error: #ffb4ab;
+  --color-on-tertiary-container: #656464;
+  --color-on-error: #690005;
+  --color-secondary-fixed: #ffdad7;
+  --color-secondary-container: #7a322f;
+  --color-surface-container-lowest: #0d0e12;
+  --color-on-secondary-fixed-variant: #77302d;
+  --color-on-secondary-fixed: #3d0506;
+  --color-on-background: #e3e2e7;
+  --color-surface-dim: #121317;
+  --color-outline-variant: #444748;
+  --color-secondary-fixed-dim: #ffb3ad;
+  --color-surface-variant: #343539;
+  --color-surface-container-high: #292a2e;
+  --color-primary-fixed-dim: #c6c6c7;
+  --color-tertiary: #ffffff;
+  --color-primary: #ffffff;
+  --color-surface-tint: #c6c6c7;
+  --color-surface-bright: #38393d;
+  --color-tertiary-fixed-dim: #c9c6c5;
+  --color-on-primary-fixed-variant: #454747;
+  --color-inverse-surface: #e3e2e7;
+  --color-tertiary-fixed: #e5e2e1;
+  --color-on-tertiary: #313030;
+  --color-primary-fixed: #e2e2e2;
+  --color-outline: #8e9192;
+
+  /* Spacing */
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 20px;
+  --spacing-unit: 8px;
+  --spacing-container-max: 1440px;
+  --spacing-margin-desktop: 64px;
+
+  /* Font families */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Clash Display', 'Archivo Black', sans-serif;
+  --font-clash: 'Clash Display', sans-serif;
+  --font-archivo: 'Archivo Black', sans-serif;
+
+  /* Border radius */
+  --radius: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  overscroll-behavior: none;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   TYPOGRAPHY UTILITY CLASSES
+   ======================================== */
+.text-label-sm {
+  font-size: 12px;
+  line-height: 1.0;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.text-headline-xl {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.text-body-md {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+
+/* ========================================
+   THREE.JS CANVAS
+   ======================================== */
+.carousel-canvas-container {
+  width: 100%;
+  height: 600px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .carousel-canvas-container {
+    height: 400px;
+  }
+}
+
+/* Drag overlay badge */
+.drag-badge {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+}
